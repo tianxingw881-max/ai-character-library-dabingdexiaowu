@@ -1,0 +1,46 @@
+{
+  "current": {
+    "chosen": {
+      "0": {
+        "id": "studio-m4",
+        "v": 0
+      },
+      "4": {
+        "id": "studio-body1",
+        "v": 0
+      },
+      "1": {
+        "id": "studio-wear3",
+        "v": 0
+      },
+      "2": {
+        "id": "studio-act9",
+        "v": 0
+      }
+    },
+    "shape": "肩颈放松，步幅自然。",
+    "scene": "雨后清晨的街口，柔和逆光，全身入镜。",
+    "style": "电影剧照",
+    "prompt": "电影剧照，创作原创成年虚构角色，30 岁男性。\n五官比例与发型参考窄长脸・黑色纹理卷发。\n体型比例参考清瘦修长・四肢细长。\n穿搭参考驼色风衣・米白针织衫・灰西裤・切尔西靴。\n动作与重心参考自然摆臂向前行走 · 正面。\n肩颈放松，步幅自然。\n雨后清晨的街口，柔和逆光，全身入镜。\n关节自然，单幅完整画面，无拼贴、文字或水印。",
+    "references": [
+      {
+        "id": "studio-m4",
+        "file": "img/studio/m4.png"
+      },
+      {
+        "id": "studio-body1",
+        "file": "img/studio/body1.png"
+      },
+      {
+        "id": "studio-wear3",
+        "file": "img/studio/wear3.png"
+      },
+      {
+        "id": "studio-act9",
+        "file": "img/studio/act9.png"
+      }
+    ]
+  },
+  "saved": [],
+  "favorites": []
+}

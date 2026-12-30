@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图文使用手册｜AI 角色库 · 大冰的小屋</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;font:16px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#222133;background:#faf9f6}
+nav{background:#faf9f6f5;display:flex;gap:22px;align-items:center;position:sticky;top:0;border-bottom:1px solid #dedbe4;z-index:1;padding:14px max(5vw,calc((100vw - 1040px)/2));white-space:nowrap;overflow:auto;font-size:14px}
+nav a{color:#494254;text-decoration:none}nav a:hover{color:#6845c8}
+nav b{margin-right:auto}main{width:min(90%,1040px);margin:auto;padding-bottom:100px}
+header{padding:52px 0 20px}small{color:#6045b4;letter-spacing:.12em;font-weight:700}
+h1,h2{line-height:1.35;letter-spacing:-.02em}h1{font-size:clamp(31px,5vw,58px);margin:10px 0 12px}
+h2{font-size:clamp(23px,3vw,32px);margin:55px 0 20px;border-top:1px solid #dad6db;padding-top:31px}
+p,ol,ul{max-width:850px}p:has(img){max-width:none}img{display:block;max-width:100%;height:auto;margin:25px auto;border:1px solid #dedbe4;border-radius:12px}
+a{color:#5638ae}header a{display:inline-block;padding:10px 20px;margin:8px 9px 0 0;background:#5232ae;color:white;text-decoration:none;border-radius:9px;font-weight:600}
+header a+a{background:#e9e3fa;color:#452788}
+blockquote,details{margin:24px 0;padding:15px 24px;background:#f0ecfa;border-radius:12px}
+blockquote p{margin:0}summary{font-weight:700;cursor:pointer}
+pre{position:relative;white-space:pre-wrap;background:#242135;color:#fff;padding:24px 20px;line-height:1.95;border-radius:12px}
+code{font-family:ui-monospace,monospace;font-size:.93em;overflow-wrap:anywhere}
+p code,td code,li code{color:#5637ae;background:#eeeaf9;padding:2px 5px;border-radius:5px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}td,th{text-align:left;border-bottom:1px solid #dedbe4;padding:12px}th{background:#eeeaf9}
+button{background:#fff;color:#5333a7;border:1px solid #cabde8;padding:7px 14px;border-radius:7px;cursor:pointer;margin-top:12px;display:block}
+@media(max-width:650px){body{font-size:15px}nav{gap:15px}header{padding-top:28px}td,th{padding:7px}table{font-size:13px}blockquote,details{padding:14px}}
+</style>
+<nav><b>大冰的小屋</b><a href="#top">起步</a><a href="#portrait">选人像</a><a href="#recipe">搭配</a><a href="#export">导出</a><a href="#next">换镜头</a><a href="#women">女生筛选</a></nav>
+<main id="top"><header><small>图文使用手册　/　CODEX SKILL</small><h1>AI 角色库 · 大冰的小屋</h1>
+<p>从一张脸开始，为同一个角色搭配衣着、体型和动作。完整图库有 1,515 张女生人像、91 张男生人像，五类参考共 12,383 条。</p>
+<a href="../assets/library/index.html">打开本地图库 →</a><a href="rain.json" download>下载示例配方</a></header>
+<details><summary>首次使用或换电脑时，怎样安装？</summary><ol><li>从私有仓库 Releases 下载完整技能附件 ai-character-library-dabingdexiaowu.zip 并解压，保留全部 84 个分包。将根目录命名为 <code>ai-character-library-dabingdexiaowu</code>，放入 <code>~/.codex/skills/</code>。</li><li>在技能根目录执行 <code>python3 scripts/unpack.py</code>，或新开 Codex 会话调用技能自动解包。需要 Python 3.9 或更新版本。</li><li>解包后点击上面的“打开本地图库”。在“已存配方”旁点“导入”，选择 <code>docs/rain.json</code> 即可还原下例。</li></ol></details>
+<h2>实例 · 雨后街口</h2><p>做一位 <strong>30 岁、黑色纹理卷发、身材清瘦</strong> 的虚构男主角。他穿驼色风衣，迎着清晨的逆光走来。先为这场戏选好四张参考图，再把同一个角色带到下一场戏。</p>
+<p>下图由角色库直接导出。按从左到右的顺序，第一张定五官与发型，第二张定身材，第三张定衣着，第四张定动作。出图时只取各自负责的部分，例如忽略动作示范中的灰色 T 恤。</p>
+<p><img alt="雨后街口的四张参考图，分别控制人像、身材、穿搭和动作" src="05-reference.png" /></p>
+<p><strong>直接交给 Codex</strong>　安装技能后，可以把这段话发给它。</p>
+<blockquote>
+<p>用 $ai-character-library-dabingdexiaowu 给我配一位 30 岁的虚构男主角。窄长脸、黑色纹理卷发、身材清瘦，穿驼色风衣，在雨后街口向镜头走来。给我选中的素材编号、选择理由和一段电影剧照提示词。先不用生成成片。</p>
+</blockquote>
+<p><strong>自己选图</strong>　按仓库说明下载并解包完整图库，在本地双击 <code>assets/library/index.html</code>，按下面的步骤在浏览器中完成同一套搭配。完整索引共有 <strong>12,383 条参考</strong>，涵盖人脸与发型、身材体型、服装穿搭、姿势动作和角色三视图。其中男生人像 91 张，女生人像 1,515 张。</p>
+<p><strong>离线使用</strong>　本文示范的四项都在本地。全库另有 1,760 条联网素材，访问时需要网络。标为“联网”的服装会写入配方和提示词，无法嵌入本地拼图。</p>
+<p><a id="portrait"></a></p>
+<h2>01　从年龄和发型找到人像</h2>
+<ol>
+<li>选择 <strong>男生 → 25–34 岁 → 人脸与发型</strong>。右侧的分类下拉框选 <strong>正脸参考</strong>。</li>
+<li>在这一组里找到 <strong>窄长脸・黑色纹理卷发</strong>，也可以输入 <code>studio-m4</code>。年龄段表示创作设定。同一角色可能有多张图。</li>
+<li>点 <strong>♡</strong> 把它放入收藏。切换到 <strong>我的收藏</strong> 可以回看候选，点爱心不会改变配方。</li>
+</ol>
+<p><img alt="男生、25–34 岁、正脸参考筛选后，第二张卷发人像已收藏" src="01-filter.jpg" /></p>
+<p>点击图片打开大图，核对下方的编号、年龄和分类，点 <strong>加入配方</strong>。如果已经确定，也可以在图片下方直接点 <strong>＋</strong>。</p>
+<p><img src="02-portrait.jpg" alt="编号 studio-m4 的 30 岁人像详情，右下角是加入配方按钮" width="440"></p>
+<p><a id="recipe"></a></p>
+<h2>02　组合服装、身材和动作</h2>
+<p>在不同栏目中分别搜索下表的编号，点 <strong>＋</strong>。同一栏再次选择会替换原来的那一项。右侧 <strong>×</strong> 只移除对应素材。</p>
+<table>
+<thead>
+<tr>
+<th>栏目</th>
+<th>搜索编号</th>
+<th>这张图负责什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人脸与发型</td>
+<td><code>studio-m4</code></td>
+<td>窄长脸、黑色纹理卷发</td>
+</tr>
+<tr>
+<td>身材体型</td>
+<td><code>studio-body1</code></td>
+<td>清瘦修长、四肢细长</td>
+</tr>
+<tr>
+<td>服装穿搭</td>
+<td><code>studio-wear3</code></td>
+<td>驼色风衣、米白针织衫、灰西裤、切尔西靴</td>
+</tr>
+<tr>
+<td>姿势动作</td>
+<td><code>studio-act9</code></td>
+<td>正面行走、自然摆臂</td>
+</tr>
+</tbody>
+</table>
+<p>右上角显示 <strong>4/5</strong> 时，这套配方就齐了。角色三视图可以留空。在服装栏搜索 <code>studio-wear</code> 可以并排比较 12 套搭配。图中紫框和对勾表示当前选中的风衣，右侧能同时核对其他三项。</p>
+<p><img alt="服装栏选中驼色风衣，配方里已有卷发人像、清瘦体型、风衣和行走动作" src="03-recipe.jpg" /></p>
+<p>还没有构思时，可以先选年龄，点 <strong>随机搭配男生</strong>。想回到之前的组合，点 <strong>撤销搭配</strong>。只想看看别的候选，点 <strong>换一批</strong> 即可，当前配方会保留。</p>
+<p><a id="export"></a></p>
+<h2>03　写场景，保存并导出</h2>
+<p>在右侧配方下方填入两行描述，再选择 <strong>电影剧照</strong>。小屏幕上可以从顶部点击 <strong>角色配方</strong> 跳转。</p>
+<table>
+<thead>
+<tr>
+<th>输入位置</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>补充身材</td>
+<td>肩颈放松，步幅自然。</td>
+</tr>
+<tr>
+<td>场景、光线或动作细节</td>
+<td>雨后清晨的街口，柔和逆光，全身入镜。</td>
+</tr>
+</tbody>
+</table>
+<p><img src="04-export.jpg" alt="配方下半部分，显示场景、电影剧照、复制提示词、保存配方、导出拼图和导出 JSON" width="340"></p>
+<table>
+<thead>
+<tr>
+<th>你要做的事</th>
+<th>点击</th>
+<th>得到的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>留下这个版本</td>
+<td><strong>保存配方</strong></td>
+<td>在当前浏览器中取名为“雨后街口 · 01”，之后点名字恢复</td>
+</tr>
+<tr>
+<td>给图像工具提供视觉参考</td>
+<td><strong>导出拼图</strong></td>
+<td><code>角色参考.png</code>，内容见本文顶部，使用预览图拼合</td>
+</tr>
+<tr>
+<td>单独控制每张图的作用</td>
+<td>拼图按钮下方的 <strong>人脸 ↓</strong> 等链接</td>
+<td>各项本地原图，可分别作为参考输入</td>
+</tr>
+<tr>
+<td>取出文字</td>
+<td><strong>复制提示词</strong></td>
+<td>包括角色、造型、姿势、场景和构图的完整文字</td>
+</tr>
+<tr>
+<td>换电脑或备份</td>
+<td><strong>导出 JSON</strong></td>
+<td><code>角色配方.json</code>，包含当前配方、已存配方、收藏与文字，图片通过编号关联</td>
+</tr>
+</tbody>
+</table>
+<p>在支持参考图的图像生成工具中上传拼图，粘贴以下提示词。可以补一句“依次只参考脸与头发、身材比例、服饰、动作，最终画面只出现一位人物”，减少多人物和服装混用。</p>
+<pre><code class="language-text">电影剧照，创作原创成年虚构角色。角色为30岁男性。
+参考人像的五官比例与窄长脸・黑色纹理卷发，保留原创面部特征。
+体型参考清瘦修长・四肢细长，只提取身体比例。
+肩颈放松，步幅自然。
+穿搭采用驼色风衣・米白针织衫・灰西裤・切尔西靴。
+动作参考自然摆臂向前行走，正面视角，保持关节和重心自然。
+雨后清晨的街口，柔和逆光，全身入镜。
+输出单幅完整画面，无拼贴、文字或水印。
+</code></pre>
+<p><a id="next"></a></p>
+<h2>04　让角色进入下一个镜头</h2>
+<p>在 <strong>已存配方</strong> 点“雨后街口 · 01”，保持人像、体型和穿搭不变。切到 <strong>姿势动作</strong>，选择 <code>studio-act4</code> 低头整理袖口，把“步幅自然”改成“双脚站稳”，场景改为“咖啡馆屋檐下，雨滴从檐口落下，半身近景”。另存为“屋檐下 · 02”，重新导出拼图与文字。</p>
+<p>如果已有满意的第一张成片，可以把这张成片一并作为下一镜的角色参考。对照两张成片，优先检查发际线、下颌、风衣翻领和内搭颜色是否连贯。</p>
+<p><a id="women"></a></p>
+<h2>05　在女生人像里挑选另一位主角</h2>
+<p>先保存当前配方，点 <strong>清空选择</strong>。选择 <strong>女生 → 全部年龄 → 人脸与发型</strong>，点 <strong>重置</strong> 清除上次的搜索条件。图中“人脸与发型”右侧和搜索栏下方都显示 <strong>1515</strong>。可以继续按发长、分类或名称挑选。</p>
+<p><img alt="女生人像页，全部年龄共 1515 条参考，示例包括精灵短发、齐刘海黑色波波头、中分黑长直和栗色蓬松卷发" src="06-women.jpg" /></p>
+<p><strong>为什么选了年龄后候选会少很多？</strong> 1,515 张中有 16 张带明确的创作年龄，另有 1,499 张在“年龄未标注”里。想比较发型时保留“全部年龄”。如果选用未标注的人像，在提示词中另写角色的成年年龄。</p>
+<p><strong>书店女主角示例</strong>　改选 <strong>女生 → 45–59 岁</strong>。搜索 <code>studio-f12</code> 选花白波波头，再到身材栏选择 <code>studio-fbody2</code>。可直接描述“深蓝羊毛外套，站在书店窗边翻书”，服装或动作没有合适图片时就留空。切换性别或年龄只改变浏览范围，记得核对右侧是否留着上一个角色的素材。</p>
+<h2>常见问题</h2>
+<ul>
+<li><strong>搜不到编号</strong>　确认所在栏目，再关闭“我的收藏”或点“重置”。搜索编号时保留连字符。年龄只筛选人像与角色卡，服装、体型和动作可以跨年龄使用。</li>
+<li><strong>想做三视图，暂时找不到合适的角色卡</strong>　角色卡是可选输入。选好人像和穿搭后，在风格里选“角色三视图”，把提示词和参考图交给图像工具生成正面、侧面和背面。</li>
+<li><strong>换设备后找不到配方</strong>　先在旧设备导出 JSON，在新设备打开相同版本的图库，点“已存配方”旁的“导入”。导入会恢复当前选择、加入已存配方并合并收藏。重复导入可能产生同名记录。</li>
+<li><strong>只想分享一个角色</strong>　优先发送对应拼图和提示词。整份 JSON 还包含其他配方、个性化文本和收藏，分享前先检查。</li>
+</ul>
+</main><script>
+for(let box of document.querySelectorAll("blockquote,pre")){
+ let t=box.innerText.trim(),b=document.createElement("button")
+ b.textContent=box.tagName==="PRE"?"复制提示词":"复制到 Codex"
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent="已复制"}catch{let r=document.createRange();r.selectNodeContents(box.firstElementChild);let s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="已选择文字，请手动复制"}}
+ box.appendChild(b)
+}
+</script></html>

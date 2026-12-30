@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 角色库 · 大冰的小屋"
+  short_description: "按年龄挑选写实人像，组合体型、穿搭与动作，导出角色配方和提示词"
+  default_prompt: "用 $ai-character-library-dabingdexiaowu 为我搭配一位 30 岁的卷发男主角，穿驼色风衣在雨后街口行走，导出角色配方。"
